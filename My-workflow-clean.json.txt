@@ -1,0 +1,165 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "WEBHOOK-ID-REMOVED",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e5518dad-3323-4924-b826-e7c5163e7b5a",
+      "name": "Webhook",
+      "webhookId": "WEBHOOK-ID-REMOVED"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "SHEET-ID-REMOVED",
+          "mode": "list",
+          "cachedResultName": "Tally Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SHEET-ID-REMOVED/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SHEET-ID-REMOVED/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.body.data.fields[0].value }}",
+            "Email": "={{ $json.body.data.fields[1].value }}",
+            "Phone ": "={{ $json.body.data.fields[2].value }}",
+            "Message": "={{ $json.body.data.fields[3].value }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone ",
+              "displayName": "Phone ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "e0430d4b-0215-4a00-b65f-405ff9174e09",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CRED-ID-REMOVED",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Thank You for Contacting Us — Message Received",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;\">   <h2 style=\"color: #2563eb; margin-bottom: 10px;\">Hello! Your Message Has Been Received</h2>      <p style=\"color: #333333; font-size: 16px; line-height: 1.6;\">     Hi <strong style=\"color: #111827;\">{{ $json.Name }}</strong>,   </p>      <p style=\"color: #4b5563; font-size: 15px; line-height: 1.6;\">     Thank you for reaching out to us! We have received your submission and will get back to you as soon as possible. Here is a summary of your details:   </p>      <div style=\"background-color: #f3f4f6; padding: 15px; border-radius: 8px; margin: 15px 0;\">     <p style=\"margin: 5px 0; color: #1f2937;\"><b>Name:</b> {{ $json.Name }}</p>     <p style=\"margin: 5px 0; color: #1f2937;\"><b>Email:</b> {{ $json.Email }}</p>     <p style=\"margin: 5px 0; color: #1f2937;\"><b>Phone:</b> {{ $json['Phone '] }}</p>     <p style=\"margin: 5px 0; color: #1f2937;\"><b>Message:</b> {{ $json.Message }}</p>   </div>      <p style=\"color: #4b5563; font-size: 14px;\">     For more details, visit our <a href=\"https://tally.so\" style=\"color: #2563eb; font-weight: bold; text-decoration: none;\">official website</a>.   </p>      <hr style=\"border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;\">   <p style=\"color: #9ca3af; font-size: 12px; text-align: center;\">This is an automated confirmation email sent via n8n.</p> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "587935ad-0a15-4cb2-9596-3ce1b85beeb5",
+      "name": "Send a message",
+      "webhookId": "WEBHOOK-ID-REMOVED",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CRED-ID-REMOVED",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a039f6e7-1d0e-4597-84bb-ecf05808ad76",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "REMOVED"
+  },
+  "nodeGroups": [],
+  "id": "oodtbhpnxtciP5tE",
+  "tags": []
+}
