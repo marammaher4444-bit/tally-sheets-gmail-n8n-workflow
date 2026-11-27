@@ -8,7 +8,7 @@ An automated **n8n** workflow that captures submissions from a **Tally** form vi
 [Tally Form Submission] ──▶ [n8n Webhook Node] ──▶ [Google Sheets: Append Row] ──▶ [Gmail: Send HTML Email]
 ```
 
-![n8n Workflow](WhatsApp%20Image%202026-11-27%20at%2010.42.59%20PM.jpeg)
+<img src="./WhatsApp%20Image%202026-11-27%20at%2010.42.59%20PM.jpeg" alt="n8n Workflow" width="800" />
 
 ## Form & Data Fields
 
@@ -22,10 +22,10 @@ The Tally form collects four fields mapped directly to Google Sheets (`Name`, `E
 | `Message` | Text | User inquiry/message & sheet column D |
 
 ### Tally Form Preview
-![Tally Form](WhatsApp%20Image%202026-11-27%20at%2010.36.41%20PM%20(1).jpeg)
+<img src="./WhatsApp%20Image%202026-11-27%20at%2010.56.15%20PM.jpeg" alt="Tally Form Preview" width="800" />
 
 ### HTML Email Output Preview
-![HTML Email Preview](WhatsApp%20Image%202026-11-27%20at%2010.36.11%20PM.jpeg)
+<img src="./WhatsApp%20Image%202026-11-27%20at%2010.36.11%20PM.jpeg" alt="HTML Email Output Preview" width="800" />
 
 ## Setup & Usage
 
