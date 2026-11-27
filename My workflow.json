@@ -1,0 +1,246 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fdf6001d-df2f-4b34-bc34-514ea132c69c",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e5518dad-3323-4924-b826-e7c5163e7b5a",
+      "name": "Webhook",
+      "webhookId": "fdf6001d-df2f-4b34-bc34-514ea132c69c"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1R8UAYj0BOTCmwIvsRtGufiZJ-0GeqzQppwFdgJpPWxI",
+          "mode": "list",
+          "cachedResultName": "Tally Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1R8UAYj0BOTCmwIvsRtGufiZJ-0GeqzQppwFdgJpPWxI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1R8UAYj0BOTCmwIvsRtGufiZJ-0GeqzQppwFdgJpPWxI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.body.data.fields[0].value }}",
+            "Email": "={{ $json.body.data.fields[1].value }}",
+            "Phone ": "={{ $json.body.data.fields[2].value }}",
+            "Message": "={{ $json.body.data.fields[3].value }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone ",
+              "displayName": "Phone ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "e0430d4b-0215-4a00-b65f-405ff9174e09",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5bDLsvfWx0L3J8PK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Thank You for Contacting Us — Message Received",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;\">   <h2 style=\"color: #2563eb; margin-bottom: 10px;\">Hello! Your Message Has Been Received</h2>      <p style=\"color: #333333; font-size: 16px; line-height: 1.6;\">     Hi <strong style=\"color: #111827;\">{{ $json.Name }}</strong>,   </p>      <p style=\"color: #4b5563; font-size: 15px; line-height: 1.6;\">     Thank you for reaching out to us! We have received your submission and will get back to you as soon as possible. Here is a summary of your details:   </p>      <div style=\"background-color: #f3f4f6; padding: 15px; border-radius: 8px; margin: 15px 0;\">     <p style=\"margin: 5px 0; color: #1f2937;\"><b>Name:</b> {{ $json.Name }}</p>     <p style=\"margin: 5px 0; color: #1f2937;\"><b>Email:</b> {{ $json.Email }}</p>     <p style=\"margin: 5px 0; color: #1f2937;\"><b>Phone:</b> {{ $json['Phone '] }}</p>     <p style=\"margin: 5px 0; color: #1f2937;\"><b>Message:</b> {{ $json.Message }}</p>   </div>      <p style=\"color: #4b5563; font-size: 14px;\">     For more details, visit our <a href=\"https://tally.so\" style=\"color: #2563eb; font-weight: bold; text-decoration: none;\">official website</a>.   </p>      <hr style=\"border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;\">   <p style=\"color: #9ca3af; font-size: 12px; text-align: center;\">This is an automated confirmation email sent via n8n.</p> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "587935ad-0a15-4cb2-9596-3ce1b85beeb5",
+      "name": "Send a message",
+      "webhookId": "81ac7135-9a7b-4f84-aed3-d877dfc87492",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "SBalfZ0K9IyFHvD6",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "marom2005m.app.n8n.cloud",
+            "user-agent": "Tally Webhooks",
+            "content-length": "1394",
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, br",
+            "baggage": "sentry-environment=production,sentry-release=bc2decffc191bfc151b5c5e3777746a941e67d61,sentry-public_key=6af4b6673f1648edaa8fef3f2ca43405,sentry-trace_id=62a74fc952754a3f85e22594e1832bfa,sentry-org_id=407628,sentry-sampled=false,sentry-sample_rand=0.08432219274402308,sentry-sample_rate=0",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "34.96.41.2",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "BE",
+            "cf-ray": "a613989f6c166fd8-CDG",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "sentry-trace": "62a74fc952754a3f85e22594e1832bfa-8e1b2d39a4fc4ee6-0",
+            "x-forwarded-for": "34.96.41.2, 172.69.222.204",
+            "x-forwarded-host": "marom2005m.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-25-b54b9cb84-p8qg5",
+            "x-is-trusted": "yes",
+            "x-real-ip": "34.96.41.2"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "eventId": "231a8234-501d-4a16-8abb-abde922757a5",
+            "eventType": "FORM_RESPONSE",
+            "createdAt": "2026-11-27T19:38:57.754Z",
+            "data": {
+              "responseId": "rDXa4WR",
+              "submissionId": "rDXa4WR",
+              "respondentId": "kdMpPBe",
+              "locale": null,
+              "formId": "vXY04Q",
+              "formName": "My first Form",
+              "createdAt": "2026-11-27T19:38:57.000Z",
+              "submissionPdfUrl": "https://api.tally.so/forms/vXY04Q/submissions/rDXa4WR/pdf?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWJtaXNzaW9uSWQiOiJyRFhhNFdSIiwiZm9ybUlkIjoidlhZMDRRIiwiaWF0IjoxNzk1ODA4MzM3fQ.Bemw3UcF9dtzLGMAhU3h9oFLdVuFOKXyFGvyRIpqpdg&signature=86fa7ebcfd13346f3f4103ba4dc77be275fb8d4ff0aff927d689c78c8570af9d",
+              "submissionPreviewUrl": "https://tally.so/forms/vXY04Q/submissions/rDXa4WR/preview?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWJtaXNzaW9uSWQiOiJyRFhhNFdSIiwiZm9ybUlkIjoidlhZMDRRIiwiaWF0IjoxNzk1ODA4MzM3fQ.Bemw3UcF9dtzLGMAhU3h9oFLdVuFOKXyFGvyRIpqpdg&signature=86fa7ebcfd13346f3f4103ba4dc77be275fb8d4ff0aff927d689c78c8570af9d",
+              "fields": [
+                {
+                  "key": "question_kKYqdM",
+                  "label": "Name",
+                  "type": "INPUT_TEXT",
+                  "value": "Maram"
+                },
+                {
+                  "key": "question_vENkGQ",
+                  "label": "Email",
+                  "type": "INPUT_TEXT",
+                  "value": "marammaher7781@gmail.com"
+                },
+                {
+                  "key": "question_KvMbY7",
+                  "label": "Phone number",
+                  "type": "INPUT_TEXT",
+                  "value": "01157897413"
+                },
+                {
+                  "key": "question_LvdlD1",
+                  "label": "Message",
+                  "type": "TEXTAREA",
+                  "value": "Hi, I would like to get more details about your services and how we can get started."
+                }
+              ]
+            }
+          },
+          "webhookUrl": "https://marom2005m.app.n8n.cloud/webhook-test/fdf6001d-df2f-4b34-bc34-514ea132c69c",
+          "executionMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a039f6e7-1d0e-4597-84bb-ecf05808ad76",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fbb94dba9f81fd59dd10cff7c59314c778d185d0a86d3d77013100c42e09f6f0"
+  },
+  "nodeGroups": [],
+  "id": "oodtbhpnxtciP5tE",
+  "tags": []
+}
