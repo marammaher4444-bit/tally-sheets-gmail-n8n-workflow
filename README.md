@@ -1,45 +1,34 @@
-# Tally to Google Sheets & Gmail Automation (n8n)
 
-An automated **n8n** workflow that captures submissions from a **Tally** form via Webhook, appends the data as a new row in **Google Sheets**, and sends a dynamically styled **HTML** confirmation email through **Gmail**.
+- The third column is named `Phone ` **with a trailing space**, and the node's column key keeps that space. A column headed `Phone` without the space will not match.
+- Because of that trailing space, the email body reaches the value with bracket notation, `{{ $json['Phone '] }}`. Dot notation (`$json.Phone`) would return nothing.
 
-## Workflow Architecture
+## Confirmation email
 
-```text
-[Tally Form Submission] ──▶ [n8n Webhook Node] ──▶ [Google Sheets: Append Row] ──▶ [Gmail: Send HTML Email]
-```
+- **To:** `{{ $json.Email }}`, taken from the row the Sheets node returns.
+- **Subject:** `Thank You for Contacting Us` and `Message Received`, separated by an em dash in the stored string.
+- **Body:** HTML with inline CSS (a bordered card, a heading, a details block and a footer). The submitted values are injected as `{{ $json.Name }}`, `{{ $json.Email }}`, `{{ $json['Phone '] }}` and `{{ $json.Message }}`.
 
-<img src="./WhatsApp%20Image%202026-11-27%20at%2010.42.59%20PM.jpeg" alt="n8n Workflow" width="800" />
+## Files in this repository
 
-## Form & Data Fields
+| File | Contents |
+| :--- | :--- |
+| `My-workflow-clean.json.txt` | The exported workflow. It is a JSON file with a `.txt` extension. |
+| `WhatsApp Image 2026-11-27 at 10.36.11 PM.jpeg` | n8n editor canvas |
+| `WhatsApp Image 2026-11-27 at 10.42.59 PM.jpeg` | The confirmation email in Gmail |
+| `WhatsApp Image 2026-11-27 at 10.56.15 PM.jpeg` | The Tally form |
 
-The Tally form collects four fields mapped directly to Google Sheets (`Name`, `Email`, `Phone`, `Message`) and dynamically injected into the HTML email body using n8n expressions (`{{ $json.Name }}`, `{{ $json.Email }}`, `{{ $json.Phone }}`, `{{ $json.Message }}`):
+## Setup
 
-| Field | Type | Purpose |
-| :--- | :--- | :--- |
-| `Name` | Text | Recipient name & sheet column A |
-| `Email` | Email | Target address (`To` in Gmail) & sheet column B |
-| `Phone` | Text/Phone | Contact number & sheet column C |
-| `Message` | Text | User inquiry/message & sheet column D |
+1. **Import the workflow.** In n8n, open the workflow menu and choose **Import from File**, then select `My-workflow-clean.json.txt`. If your file picker filters for `.json`, rename the file to `.json` first or paste its contents into **Import from Clipboard**.
+2. **Replace the placeholders.** The export keeps `WEBHOOK-ID-REMOVED` in the Webhook node's `path` and `webhookId`, and `SHEET-ID-REMOVED` in the Google Sheets node's document ID and cached URL. Point the Sheets node at your own spreadsheet and tab.
+3. **Relink credentials.** Attach your own Google Sheets OAuth2 credential to `Append row in sheet` and your own Gmail OAuth2 credential to `Send a message`. The export contains no tokens or keys, only credential references that do not resolve in another n8n instance.
+4. **Prepare the sheet.** Create a tab named `Sheet1` with a header row of `Name`, `Email`, `Phone ` (trailing space kept) and `Message`.
+5. **Activate and connect Tally.** Activate the workflow, copy the **Production URL** from the Webhook node, and paste it in Tally under **Form → Integrations → Webhooks**.
+6. **Test end to end.** Submit the form once and check that a row appears in the sheet and the confirmation email arrives at the address you entered.
 
-### Tally Form Preview
-<img src="./WhatsApp%20Image%202026-11-27%20at%2010.56.15%20PM.jpeg" alt="Tally Form Preview" width="800" />
+## Behaviour and limits
 
-### HTML Email Output Preview
-<img src="./WhatsApp%20Image%202026-11-27%20at%2010.36.11%20PM.jpeg" alt="HTML Email Output Preview" width="800" />
-
-## Setup & Usage
-
-1. **Import Workflow into n8n:**
-   * Open n8n and import the exported workflow JSON file (`My workflow.json`) via **Import JSON**.
-2. **Configure Credentials:**
-   * Connect your **Google Sheets** account and select your target spreadsheet and sheet.
-   * Connect your **Gmail** account in the **Send a message** node.
-3. **Connect Tally Webhook:**
-   * Copy the **Production Webhook URL** from the n8n Webhook node (ensure the workflow is **Published** / active).
-   * Paste the URL into **Tally → Form → Integrations → Webhooks**.
-4. **Test End-to-End:**
-   * Submit a test entry through the public Tally form link and verify that a new row appears in Google Sheets and an HTML confirmation email is delivered.
-
-## Security Note
-
-* No API keys, OAuth tokens, or personal credentials are stored inside the exported workflow JSON file; credentials must be re-linked in your own n8n instance.
+- **No error handling and no retry.** Neither the Sheets node nor the Gmail node has `retryOnFail` or `continueOnFail` set, and the workflow has no error workflow attached, so a failure at either node ends the execution at that point.
+- **Positional mapping.** Reordering the Tally questions, or adding one in the middle, writes values into the wrong columns until the node expressions are updated.
+- **Every delivery appends.** The Sheets node has no matching column, so each webhook delivery adds a new row with no duplicate check.
+- **One recipient.** The confirmation always goes to the address submitted in the form, which is the value in the `Email` field.
